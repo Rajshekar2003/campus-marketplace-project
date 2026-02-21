@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Marketplace Chat Test</title>
+</head>
+<body>
+  <h2>Real-Time Chat Test</h2>
+
+  <input type="text" id="messageInput" placeholder="Type a message..." />
+  <button onclick="sendMessage()">Send Message</button>
+
+  <ul id="messages"></ul>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+  <script>
+    const PRODUCT_ID = "69974683fcf648f0d50f40fb";
+    const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OTczMzkwYmM3OWI3ZWIwMWI4MjZjNiIsImlhdCI6MTc3MTUxNzk4MiwiZXhwIjoxNzcxNjA0MzgyfQ.DusdqIuNxoId8pvdLCEoqwE_oA9A9JPScQo1P2WIaxw";
+
+    const socket = io("http://localhost:5001");
+
+    socket.on("connect", () => {
+      console.log("Connected:", socket.id);
+
+      // Join the product-specific room
+      socket.emit("joinRoom", PRODUCT_ID);
+    });
+
+    socket.on("receiveMessage", (data) => {
+      console.log("New Message:", data);
+
+      const li = document.createElement("li");
+      li.textContent = data.text;
+      document.getElementById("messages").appendChild(li);
+    });
+
+    function sendMessage() {
+      const text = document.getElementById("messageInput").value;
+
+      fetch("http://localhost:5001/api/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + TOKEN
+        },
+        body: JSON.stringify({
+          productId: PRODUCT_ID,
+          text: text
+        })
+      });
+
+      document.getElementById("messageInput").value = "";
+    }
+  </script>
+</body>
+</html>

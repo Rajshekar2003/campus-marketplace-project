@@ -1,0 +1,12 @@
+# Backend
+campus-marketplace-backend/node_modules
+campus-marketplace-backend/.env
+
+# Frontend
+campus-frontend-pro/node_modules
+campus-frontend-pro/dist
+campus-frontend-pro/.env
+
+# General
+node_modules
+.env
